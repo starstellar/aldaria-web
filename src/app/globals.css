@@ -1,0 +1,84 @@
+@import "@fontsource-variable/montserrat/index.css";
+@import "@fontsource-variable/inter/index.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-marfil font-cuerpo text-carbon antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-titulo text-petroleo;
+  }
+  :focus-visible {
+    outline: 3px solid #D9C18F;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .sobre-petroleo :focus-visible {
+    outline-color: #D9C18F;
+  }
+}
+
+@layer components {
+  .contenedor {
+    @apply mx-auto w-full max-w-web px-5 sm:px-8;
+  }
+  .seccion {
+    @apply py-14 sm:py-24;
+  }
+  .sobre {
+    @apply font-cuerpo text-xs font-semibold uppercase tracking-[0.18em];
+  }
+  .linea-champagne {
+    @apply h-px w-16 bg-champagne;
+  }
+  .reticula {
+    background-image:
+      linear-gradient(to right, rgba(217, 193, 143, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(217, 193, 143, 0.09) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+/* Animaciones discretas. Se desactivan si la persona lo pide en su sistema. */
+@keyframes trazo {
+  from { stroke-dashoffset: var(--largo, 200); }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pulso {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.trazo { stroke-dasharray: var(--largo, 200); animation: trazo 1.4s ease-out both; }
+.aparece { animation: aparecer 0.7s ease-out both; }
+.pulso { animation: pulso 3.2s ease-in-out infinite; }
+.revela { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.revela.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .trazo, .aparece, .pulso { animation: none; stroke-dasharray: none; }
+  .revela { opacity: 1; transform: none; transition: none; }
+}
+
+/* Ecosistema interactivo: anillo de foco visible con teclado */
+.nodo-eco:focus-visible .foco-eco { stroke: #D9C18F; stroke-width: 2; stroke-dasharray: 4 4; }
+
+/* Retícula sutil sobre fondos claros (espacios de imagen reservados) */
+.reticula-clara {
+  background-image:
+    linear-gradient(rgba(20, 43, 53, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 43, 53, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
