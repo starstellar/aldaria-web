@@ -32,6 +32,7 @@ export const dato = (v) => (v && v.trim() ? v : PENDIENTE);
 
 /* Imágenes. Mientras `src` sea null se muestra un espacio reservado claramente marcado.
    tipo: "contexto" (fotografía de archivo con licencia comercial), "mockup" (pantalla recreada) o "captura" (captura real).
+   `pide` es una nota interna (no se muestra) sobre qué imagen falta.
    No poner aquí fotografías sin licencia comercial verificada ni imágenes de clientes o eventos reales ajenos a Aldaria. */
 export const IMAGENES = {
   inicioContexto: { tipo: "contexto", src: null, alt: "", pide: "Personas en una feria o evento, natural y bien iluminada" },
@@ -41,10 +42,11 @@ export const IMAGENES = {
 };
 
 export const NAVEGACION = [
-  { href: "/soluciones", texto: "Soluciones" },
-  { href: "/organizaciones", texto: "Organizaciones" },
-  { href: "/sectores", texto: "Sectores" },
-  { href: "/tecnologia", texto: "Tecnología" },
   { href: "/empresa", texto: "Empresa" },
-  { href: "/embajadores", texto: "Embajadores" },
+  { href: "/soluciones", texto: "Soluciones" },
+  { href: "/sectores", texto: "Sectores" },
+  { href: "/organizaciones", texto: "Organizaciones y embajadores" },
 ];
+
+/* Ruta única de contacto y solicitud de demostración. Las rutas antiguas redirigen aquí (next.config.mjs). */
+export const RUTA_DEMO = "/solicitar-demostracion";
