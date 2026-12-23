@@ -16,7 +16,7 @@ export default function Pie() {
         <nav aria-label="Secciones">
           <p className="sobre text-champagne">Aldaria</p>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {[...NAVEGACION, { href: "/contacto", texto: "Contacto" }].map((n) => (
+            {[...NAVEGACION, { href: "/solicitar-demostracion", texto: "Solicitar una demostración" }].map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="hover:text-champagne">
                   {n.texto}

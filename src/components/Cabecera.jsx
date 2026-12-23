@@ -46,10 +46,7 @@ export default function Cabecera() {
               {n.texto}
             </Link>
           ))}
-          <Link href="/contacto" className={enlace("/contacto")} aria-current={ruta === "/contacto" ? "page" : undefined}>
-            Contacto
-          </Link>
-          <Boton href="/contacto?tipo=comercial" variante="dorado" className="!min-h-[42px] !whitespace-nowrap !px-4 !py-2">
+          <Boton href="/solicitar-demostracion?tipo=comercial" variante="dorado" className="!min-h-[42px] !whitespace-nowrap !px-4 !py-2">
             Solicitar demostración
           </Boton>
         </nav>
@@ -73,7 +70,7 @@ export default function Cabecera() {
           className="absolute inset-x-0 top-[72px] h-[calc(100dvh-72px)] overflow-y-auto border-t border-champagne/20 bg-petroleo xl:hidden"
         >
           <div className="contenedor flex flex-col py-6">
-            {[...NAVEGACION, { href: "/contacto", texto: "Contacto" }].map((n) => (
+            {NAVEGACION.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
@@ -83,7 +80,7 @@ export default function Cabecera() {
                 {n.texto}
               </Link>
             ))}
-            <Boton href="/contacto?tipo=comercial" variante="dorado" className="mt-8">
+            <Boton href="/solicitar-demostracion?tipo=comercial" variante="dorado" className="mt-8">
               Solicitar una demostración
             </Boton>
           </div>

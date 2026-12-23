@@ -52,10 +52,10 @@ export function BandaContacto({ titulo = "Hablemos de tu próximo evento.", text
 function BotonesBanda({ boton }) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
-      <Boton href="/contacto?tipo=comercial" variante="dorado" flecha>
+      <Boton href="/solicitar-demostracion?tipo=comercial" variante="dorado" flecha>
         {boton}
       </Boton>
-      <Boton href="/contacto?tipo=general" variante="contornoClaro">
+      <Boton href="/solicitar-demostracion?tipo=general" variante="contornoClaro">
         Consulta general
       </Boton>
     </div>

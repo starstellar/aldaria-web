@@ -6,7 +6,7 @@ import { IMAGENES } from "@/content/site";
    - contexto: fotografía de archivo con licencia comercial; no muestra clientes ni eventos de Aldaria.
    - mockup: pantalla recreada, representación visual del producto.
    - captura: captura real de la aplicación.
-   Sin `src` en IMAGENES se muestra un espacio reservado claramente marcado; no se simula ninguna foto. */
+   Sin `src` en IMAGENES se muestra «Contenido de Aldaria · Próximamente» (igual que el hueco de vídeo); no se simula ninguna foto. */
 const ROTULO = {
   contexto: { corto: "Fotografía de contexto", pie: "Fotografía de archivo con licencia comercial. No muestra clientes ni eventos de Aldaria." },
   mockup: { corto: "Representación visual", pie: "Representación visual del producto con datos ficticios." },
@@ -26,12 +26,12 @@ export default function FotoContexto({ id, className = "aspect-[4/3]" }) {
         ) : (
           <div className="reticula-clara flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center text-petroleo">
             <Icono nombre="Camera" className="h-6 w-6" />
-            <p className="text-xs font-semibold uppercase tracking-wider">{r.corto} · pendiente</p>
-            <p className="text-xs leading-snug">{img.pide}</p>
+            <p className="font-titulo text-sm font-semibold">Contenido de Aldaria</p>
+            <p className="text-xs">Próximamente</p>
           </div>
         )}
       </div>
-      <figcaption className="mt-2 text-xs leading-relaxed text-carbon">{img.src ? r.pie : `Espacio reservado. ${r.pie}`}</figcaption>
+      {img.src && <figcaption className="mt-2 text-xs leading-relaxed text-carbon">{r.pie}</figcaption>}
     </figure>
   );
 }
