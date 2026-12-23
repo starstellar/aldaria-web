@@ -24,9 +24,6 @@ export default function HuecoVideo() {
           </div>
         )}
       </div>
-      <figcaption className="mt-3 text-center text-sm leading-relaxed text-carbon">
-        Vídeo de {VIDEO.duracion}, sin voz. Las pantallas serán representaciones visuales del producto y solo mostrarán funcionalidades disponibles.
-      </figcaption>
     </figure>
   );
 }
