@@ -18,7 +18,7 @@ export function Encabezado({ sobre, titulo, intro, oscuro = false, centrado = fa
 export function CabeceraPagina({ sobre, titulo, intro }) {
   return (
     <section className="sobre-petroleo reticula bg-petroleo">
-      <div className="contenedor py-20 sm:py-24">
+      <div className="contenedor py-14 sm:py-24">
         <p className="sobre aparece text-champagne">{sobre}</p>
         <div className="linea-champagne my-5" />
         <h1 className="aparece max-w-3xl text-4xl font-semibold leading-tight !text-marfil sm:text-5xl" style={{ animationDelay: "0.1s" }}>
@@ -35,25 +35,25 @@ export function CabeceraPagina({ sobre, titulo, intro }) {
 }
 
 /* Banda final de llamada a la acción */
-export function BandaContacto({ titulo = "Hablemos de tu próximo evento.", texto = "Cuéntanos qué necesitas y te enseñaremos cómo encaja Aldaria en tu operativa." }) {
+export function BandaContacto({ titulo = "Hablemos de tu próximo evento.", texto = "Cuéntanos qué necesitas y te enseñaremos cómo encaja Aldaria en tu operativa.", boton = "Solicitar una demostración" }) {
   return (
     <section className="sobre-petroleo reticula bg-petroleo">
-      <div className="contenedor flex flex-col items-start justify-between gap-8 py-16 sm:py-20 md:flex-row md:items-center">
+      <div className="contenedor flex flex-col items-start justify-between gap-8 py-12 sm:py-20 md:flex-row md:items-center">
         <div className="max-w-xl">
           <h2 className="text-3xl font-semibold !text-marfil sm:text-4xl">{titulo}</h2>
           <p className="mt-4 text-marfil/85">{texto}</p>
         </div>
-        <BotonesBanda />
+        <BotonesBanda boton={boton} />
       </div>
     </section>
   );
 }
 
-function BotonesBanda() {
+function BotonesBanda({ boton }) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
       <Boton href="/contacto?tipo=comercial" variante="dorado" flecha>
-        Solicitar una demostración
+        {boton}
       </Boton>
       <Boton href="/contacto?tipo=general" variante="contornoClaro">
         Consulta general

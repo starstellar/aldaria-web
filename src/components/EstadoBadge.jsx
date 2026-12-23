@@ -1,4 +1,4 @@
-import { ESTADOS } from "@/content/modulos";
+import { ESTADOS, MENSAJES } from "@/content/modulos";
 
 const ESTILOS = {
   disponible: "border-salvia bg-salvia/15 text-[#34473B]",
@@ -21,13 +21,17 @@ export default function EstadoBadge({ estado }) {
 
 export function LeyendaEstados({ oscura = false }) {
   return (
-    <div className={`flex flex-wrap items-center gap-x-5 gap-y-2 text-xs ${oscura ? "text-marfil/80" : "text-carbon"}`}>
-      {Object.entries(ESTADOS).map(([id, e]) => (
-        <span key={id} className="inline-flex items-center gap-2">
-          <EstadoBadge estado={id} />
-          <span>{e.descripcion}</span>
-        </span>
-      ))}
+    <div className={`text-xs ${oscura ? "text-marfil/80" : "text-carbon"}`}>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        {Object.entries(ESTADOS).map(([id, e]) => (
+          <span key={id} className="inline-flex items-center gap-2">
+            <EstadoBadge estado={id} />
+            <span>{e.descripcion}</span>
+          </span>
+        ))}
+      </div>
+      <p className="mt-3 leading-relaxed">Solo las funcionalidades con etiqueta tienen un estado declarado.</p>
+      <p className="mt-1 font-medium leading-relaxed">{MENSAJES.evolucion}</p>
     </div>
   );
 }

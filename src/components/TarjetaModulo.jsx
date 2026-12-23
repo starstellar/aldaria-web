@@ -15,23 +15,24 @@ export default function TarjetaModulo({ modulo, completa = false }) {
         <>
           <dl className="mt-6 space-y-4 text-[15px] leading-relaxed">
             <div>
-              <dt className="sobre text-[#5B6F63]">El problema</dt>
-              <dd className="mt-1">{modulo.problema}</dd>
+              <dt className="sobre text-[#5B6F63]">El reto</dt>
+              <dd className="mt-1">{modulo.reto}</dd>
             </div>
             <div>
               <dt className="sobre text-[#5B6F63]">Lo que aporta</dt>
-              <dd className="mt-1">{modulo.beneficio}</dd>
+              <dd className="mt-1">{modulo.aporta}</dd>
             </div>
           </dl>
           <p className="sobre mt-6 text-[#5B6F63]">Funcionalidades</p>
           <ul className="mt-3 divide-y divide-petroleo/10 border-y border-petroleo/10">
             {modulo.funciones.map((f) => (
-              <li key={f.texto} className="flex items-start justify-between gap-3 py-2.5 text-sm">
+              <li key={f.id} className="flex items-start justify-between gap-3 py-2.5 text-sm">
                 <span>{f.texto}</span>
                 <EstadoBadge estado={f.estado} />
               </li>
             ))}
           </ul>
+          {modulo.nota && <p className="mt-3 text-[13px] leading-relaxed text-carbon">{modulo.nota}</p>}
         </>
       )}
     </article>

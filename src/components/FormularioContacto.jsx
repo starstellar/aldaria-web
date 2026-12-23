@@ -5,11 +5,16 @@ import { CheckCircle2 } from "lucide-react";
 import { SITE } from "@/content/site";
 
 const TIPOS_EVENTO = ["Feria", "Festival", "Evento corporativo", "Recinto o espacio de eventos", "Fiesta popular", "Otro"];
+const FINALIDAD = {
+  comercial: "atender tu solicitud comercial o de demostración",
+  general: "responder a tu consulta",
+  embajador: "valorar tu interés en colaborar con Aldaria y responderte",
+};
 const CAMPO =
   "mt-1.5 w-full rounded-md border border-petroleo/25 bg-white px-4 py-3 text-base text-carbon placeholder:text-carbon/50 focus:border-petroleo";
 
-export default function FormularioContacto({ tipoInicial = "comercial" }) {
-  const [tipo, setTipo] = useState(tipoInicial === "general" ? "general" : "comercial");
+export default function FormularioContacto({ tipoInicial = "comercial", fijo = false }) {
+  const [tipo, setTipo] = useState(["general", "embajador"].includes(tipoInicial) ? tipoInicial : "comercial");
   const [estado, setEstado] = useState("reposo"); // reposo | enviando | enviado | error | sinConfigurar
   const [errores, setErrores] = useState({});
   const [mensajeError, setMensajeError] = useState("");
@@ -19,7 +24,7 @@ export default function FormularioContacto({ tipoInicial = "comercial" }) {
     abierto.current = Date.now();
   }, []);
 
-  const correoDestino = tipo === "comercial" ? SITE.emailComercial : SITE.emailGeneral;
+  const correoDestino = tipo === "comercial" ? SITE.emailComercial : tipo === "embajador" ? SITE.emailEmbajadores || SITE.emailGeneral : SITE.emailGeneral;
 
   const enviar = async (e) => {
     e.preventDefault();
@@ -29,7 +34,8 @@ export default function FormularioContacto({ tipoInicial = "comercial" }) {
     if (!datos.nombre?.trim()) nuevos.nombre = "Escribe tu nombre.";
     if (tipo === "comercial" && !datos.organizacion?.trim()) nuevos.organizacion = "Indica tu empresa u organización.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(datos.email || "")) nuevos.email = "Escribe un correo electrónico válido.";
-    if (!datos.mensaje?.trim() || datos.mensaje.trim().length < 10) nuevos.mensaje = "Cuéntanos algo más (al menos 10 caracteres).";
+    if (tipo === "embajador" && (datos.perfil || "").trim().length < 10) nuevos.perfil = "Cuéntanos brevemente quién eres (al menos 10 caracteres).";
+    if (!datos.mensaje?.trim() || datos.mensaje.trim().length < 10) nuevos.mensaje = tipo === "embajador" ? "Cuéntanos cómo te gustaría colaborar (al menos 10 caracteres)." : "Cuéntanos algo más (al menos 10 caracteres).";
     if (!f.get("consentimiento")) nuevos.consentimiento = "Necesitamos tu consentimiento para poder responderte.";
     setErrores(nuevos);
     if (Object.keys(nuevos).length) {
@@ -78,12 +84,13 @@ export default function FormularioContacto({ tipoInicial = "comercial" }) {
 
   return (
     <form onSubmit={enviar} noValidate className="rounded-xl border border-petroleo/10 bg-white p-6 sm:p-8">
-      <fieldset>
+      <fieldset hidden={fijo}>
         <legend className="text-sm font-semibold text-petroleo">¿Qué tipo de consulta es?</legend>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
           {[
             ["comercial", "Comercial", "Demostraciones, propuestas y colaboración"],
             ["general", "General", "Información, prensa y otras consultas"],
+            ["embajador", "Embajador o colaborador", "Quiero contribuir a dar a conocer Aldaria"],
           ].map(([valor, titulo, texto]) => (
             <label
               key={valor}
@@ -108,7 +115,7 @@ export default function FormularioContacto({ tipoInicial = "comercial" }) {
           <MensajeError id="nombre" />
         </label>
         <label className="block text-sm font-semibold text-petroleo">
-          Empresa u organización{tipo === "general" && <span className="font-normal"> (opcional)</span>}
+          Empresa u organización{tipo !== "comercial" && <span className="font-normal"> (opcional)</span>}
           <input id="campo-organizacion" name="organizacion" autoComplete="organization" maxLength={120} className={CAMPO} {...aria("organizacion")} />
           <MensajeError id="organizacion" />
         </label>
@@ -123,6 +130,15 @@ export default function FormularioContacto({ tipoInicial = "comercial" }) {
         </label>
       </div>
 
+      {tipo === "embajador" && (
+        <label className="mt-5 block text-sm font-semibold text-petroleo">
+          ¿Quién eres?
+          <textarea id="campo-perfil" name="perfil" rows={3} required maxLength={1000} className={CAMPO} {...aria("perfil")} />
+          <MensajeError id="perfil" />
+        </label>
+      )}
+
+      {tipo !== "embajador" && (
       <label className="mt-5 block text-sm font-semibold text-petroleo">
         Tipo de evento <span className="font-normal">(opcional)</span>
         <select id="campo-evento" name="tipoEvento" defaultValue="" className={CAMPO}>
@@ -134,9 +150,10 @@ export default function FormularioContacto({ tipoInicial = "comercial" }) {
           ))}
         </select>
       </label>
+      )}
 
       <label className="mt-5 block text-sm font-semibold text-petroleo">
-        Mensaje
+        {tipo === "embajador" ? "¿Cómo te gustaría colaborar?" : "Mensaje"}
         <textarea id="campo-mensaje" name="mensaje" rows={5} required maxLength={2000} className={CAMPO} {...aria("mensaje")} />
         <MensajeError id="mensaje" />
       </label>
@@ -157,10 +174,19 @@ export default function FormularioContacto({ tipoInicial = "comercial" }) {
             <Link href="/privacidad" className="font-semibold text-petroleo underline underline-offset-4">
               política de privacidad
             </Link>{" "}
-            y acepto que Aldaria trate mis datos para responder a esta solicitud.
+            y acepto que Aldaria trate mis datos para {FINALIDAD[tipo]}.
           </span>
         </label>
         <MensajeError id="consentimiento" />
+        <div className="mt-4 rounded-md bg-marfil p-4 text-xs leading-relaxed text-carbon" aria-label="Información básica sobre protección de datos">
+          <p>
+            <strong>Información básica sobre protección de datos.</strong> <strong>Responsable:</strong> {SITE.legal.razonSocial || SITE.nombre}. <strong>Finalidad:</strong> {FINALIDAD[tipo]}. <strong>Legitimación:</strong> tu consentimiento. <strong>Destinatarios:</strong> Vercel (alojamiento) y Resend (envío de correo), como encargados del tratamiento; no se ceden datos a otros terceros salvo obligación legal. <strong>Derechos:</strong> acceso, rectificación, supresión, oposición, limitación y portabilidad, en {SITE.emailGeneral}, y reclamación ante la AEPD. <strong>Más información:</strong>{" "}
+            <Link href="/privacidad" className="font-semibold text-petroleo underline underline-offset-4">
+              política de privacidad
+            </Link>
+            .
+          </p>
+        </div>
       </div>
 
       {estado === "error" && (
@@ -183,10 +209,10 @@ export default function FormularioContacto({ tipoInicial = "comercial" }) {
         disabled={estado === "enviando"}
         className="mt-7 inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-petroleo px-6 py-3 text-sm font-semibold tracking-wide text-marfil transition hover:bg-petroleo-600 disabled:opacity-60 sm:w-auto"
       >
-        {estado === "enviando" ? "Enviando..." : tipo === "comercial" ? "Solicitar una demostración" : "Enviar consulta"}
+        {estado === "enviando" ? "Enviando..." : tipo === "comercial" ? "Solicitar una demostración" : tipo === "embajador" ? "Quiero ser embajador" : "Enviar consulta"}
       </button>
       <p className="mt-4 text-xs">
-        Tu mensaje se enviará a {correoDestino}.
+        {tipo === "embajador" ? `Tu solicitud se recibirá en ${correoDestino}, con un asunto propio de embajadores.` : `Tu mensaje se enviará a ${correoDestino}.`}
       </p>
     </form>
   );
