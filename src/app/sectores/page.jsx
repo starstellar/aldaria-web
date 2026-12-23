@@ -1,7 +1,7 @@
 import Icono from "@/components/Icono";
 import Reveal from "@/components/Reveal";
 import { BandaContacto, CabeceraPagina } from "@/components/Seccion";
-import { SECTORES } from "@/content/modulos";
+import { MENSAJES, SECTORES } from "@/content/modulos";
 
 export const metadata = {
   title: "Sectores: ferias, festivales, eventos corporativos y más",
@@ -16,7 +16,7 @@ export default function Sectores() {
       <CabeceraPagina
         sobre="Sectores"
         titulo="Una misma plataforma, distintos tipos de evento."
-        intro="Aldaria nace con foco en las ferias y eventos tradicionales de Andalucía y se plantea como una plataforma escalable, adaptable a diferentes formatos, dimensiones y mercados."
+        intro="Aldaria puede estudiarse para eventos de diferentes dimensiones y características. La solución se estudia según las necesidades de cada uno."
       />
 
       <section className="seccion">
@@ -50,7 +50,7 @@ export default function Sectores() {
         </div>
       </section>
 
-      <BandaContacto titulo="¿Tu evento es distinto? Hablemos." texto="Cuéntanos su formato y dimensión y valoraremos cómo adaptar la plataforma." />
+      <BandaContacto titulo="Cuéntanos qué evento organizas." texto={`${MENSAJES.tamanoEvento} Tanto si gestionas un evento pequeño como si participas en la organización de una gran celebración, estudiaremos tu caso.`} boton="Cuéntanos qué evento organizas" />
     </>
   );
 }
