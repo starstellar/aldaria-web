@@ -52,7 +52,7 @@ export default function Inicio() {
               Aldaria conecta la gestión, la restauración, los accesos, los pagos, los mapas y la comunicación para simplificar la organización y mejorar la experiencia de cada evento.
             </p>
             <div className="aparece mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.3s" }}>
-              <Boton href="/contacto?tipo=comercial" variante="dorado" flecha>
+              <Boton href="/solicitar-demostracion?tipo=comercial" variante="dorado" flecha>
                 Solicitar una demostración
               </Boton>
               <Boton href="/soluciones" variante="contornoClaro">
@@ -87,6 +87,22 @@ export default function Inicio() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ORIGEN */}
+      <section className="seccion pb-0">
+        <div className="contenedor grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+          <Encabezado sobre="Origen" titulo="Una empresa tecnológica con raíces sevillanas" intro="Aldaria nace en Sevilla con una visión: impulsar la evolución tecnológica de nuestros eventos sin perder aquello que los hace únicos." />
+          <Reveal className="grid grid-cols-2 gap-3">
+            <FotoContexto id="inicioContexto" className="aspect-[4/5]" />
+            <FotoContexto id="inicioMockup" className="aspect-[4/5]" />
+          </Reveal>
+        </div>
+        <div className="contenedor mt-6">
+          <Link href="/empresa" className="inline-flex min-h-11 items-center gap-2 font-semibold text-petroleo underline underline-offset-4">
+            Conocer la empresa <Icono nombre="ArrowRight" className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 
@@ -178,22 +194,6 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* ORIGEN */}
-      <section className="seccion pb-0">
-        <div className="contenedor grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <Encabezado sobre="Origen" titulo="Una empresa tecnológica con raíces sevillanas" intro="Aldaria nace en Sevilla con una visión: impulsar la evolución tecnológica de nuestros eventos sin perder aquello que los hace únicos." />
-          <Reveal className="grid grid-cols-2 gap-3">
-            <FotoContexto id="inicioContexto" className="aspect-[4/5]" />
-            <FotoContexto id="inicioMockup" className="aspect-[4/5]" />
-          </Reveal>
-        </div>
-        <div className="contenedor mt-6">
-          <Link href="/empresa" className="inline-flex min-h-11 items-center gap-2 font-semibold text-petroleo underline underline-offset-4">
-            Conocer Aldaria <Icono nombre="ArrowRight" className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
-
       {/* TECNOLOGÍA */}
       <section className="seccion">
         <div className="contenedor grid items-start gap-12 lg:grid-cols-2">
@@ -220,7 +220,7 @@ export default function Inicio() {
               ))}
             </ul>
             <div className="mt-8">
-              <Boton href="/tecnologia" variante="contorno" flecha>
+              <Boton href="/soluciones#tecnologia" variante="contorno" flecha>
                 Ver la tecnología
               </Boton>
             </div>

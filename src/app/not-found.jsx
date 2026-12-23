@@ -10,7 +10,7 @@ export default function NoEncontrada() {
       <p className="mx-auto mt-4 max-w-md">Puede que el enlace haya cambiado. Vuelve al inicio o escríbenos.</p>
       <div className="mt-8 flex justify-center gap-3">
         <Boton href="/">Ir al inicio</Boton>
-        <Boton href="/contacto" variante="contorno">Contacto</Boton>
+        <Boton href="/solicitar-demostracion" variante="contorno">Solicitar una demostración</Boton>
       </div>
     </section>
   );
