@@ -35,12 +35,12 @@ export default function Cabecera() {
       >
         Saltar al contenido
       </a>
-      <div className="contenedor flex h-[72px] items-center justify-between">
+      <div className="contenedor flex h-[72px] items-center justify-between gap-6">
         <Link href="/" aria-label="Aldaria, ir al inicio" className="rounded">
           <Logo fondo="oscuro" />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-4 xl:flex xl:gap-4">
           {NAVEGACION.map((n) => (
             <Link key={n.href} href={n.href} className={enlace(n.href)} aria-current={ruta === n.href ? "page" : undefined}>
               {n.texto}
@@ -49,14 +49,14 @@ export default function Cabecera() {
           <Link href="/contacto" className={enlace("/contacto")} aria-current={ruta === "/contacto" ? "page" : undefined}>
             Contacto
           </Link>
-          <Boton href="/contacto?tipo=comercial" variante="dorado" className="!min-h-[42px] !px-5 !py-2">
+          <Boton href="/contacto?tipo=comercial" variante="dorado" className="!min-h-[42px] !whitespace-nowrap !px-4 !py-2">
             Solicitar demostración
           </Boton>
         </nav>
 
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded text-marfil lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded text-marfil xl:hidden"
           aria-expanded={abierto}
           aria-controls="menu-movil"
           aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
@@ -70,7 +70,7 @@ export default function Cabecera() {
         <nav
           id="menu-movil"
           aria-label="Principal"
-          className="absolute inset-x-0 top-[72px] h-[calc(100dvh-72px)] overflow-y-auto border-t border-champagne/20 bg-petroleo lg:hidden"
+          className="absolute inset-x-0 top-[72px] h-[calc(100dvh-72px)] overflow-y-auto border-t border-champagne/20 bg-petroleo xl:hidden"
         >
           <div className="contenedor flex flex-col py-6">
             {[...NAVEGACION, { href: "/contacto", texto: "Contacto" }].map((n) => (
