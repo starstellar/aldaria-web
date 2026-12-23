@@ -10,6 +10,14 @@ const cabeceras = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  /* Rutas antiguas fusionadas: redirigen sin 404 (se conserva la query, p. ej. ?tipo=general). */
+  async redirects() {
+    return [
+      { source: "/contacto", destination: "/solicitar-demostracion", permanent: true },
+      { source: "/tecnologia", destination: "/soluciones#tecnologia", permanent: true },
+      { source: "/embajadores", destination: "/organizaciones#embajadores", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: cabeceras }];
   },

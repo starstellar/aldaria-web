@@ -28,5 +28,5 @@ npm run build && npm start
 ## Estructura
 - `src/content/` textos y datos (site, módulos, perfiles, sectores).
 - `src/components/` Logo/isotipo, Ecosistema (diagrama del hero), Cabecera, Pie, formulario, etc.
-- `src/app/` rutas: `/`, `/soluciones`, `/sectores`, `/tecnologia`, `/empresa`, `/contacto`, legales, `api/contacto`, `sitemap`, `robots`.
+- `src/app/` rutas: `/`, `/empresa`, `/soluciones` (incluye Tecnología en `#tecnologia`), `/sectores`, `/organizaciones` (incluye embajadores en `#embajadores`), `/solicitar-demostracion`, legales, `api/contacto`, `sitemap`, `robots`. Las rutas antiguas `/contacto`, `/tecnologia` y `/embajadores` redirigen (ver `next.config.mjs`).
 - `public/og.png` imagen para redes; `src/app/icon.svg` favicon.
